@@ -1,7 +1,7 @@
 import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Shoukaku, Connectors } from 'shoukaku';
-import { Client, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
+import { Client, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags } from 'discord.js';
 import { Queue } from './queue';
 
 @Injectable()
@@ -88,7 +88,7 @@ export class AudioService implements OnModuleInit {
         } else {
             description += `\`Canal Desconhecido\`\n\n`;
         }
-        //description += `${queue.voiceChannelName || 'Canal Desconhecido'}\n\n`;
+        
         description += `${barText}`;
         embed.setDescription(description);
 
@@ -134,8 +134,13 @@ export class AudioService implements OnModuleInit {
             
         );
 
-        return { embeds: [embed], components: [row1], allowedMentions: { parse: [] } };
-    }
+        return { 
+            embeds: [embed], 
+            components: [row1], 
+            allowedMentions: { parse: [], users: [], roles: [], repliedUser: false },
+            flags: [MessageFlags.SuppressNotifications] 
+        };
+    };
 
     // Esse método roda automaticamente assim que o bot liga
     onModuleInit() {

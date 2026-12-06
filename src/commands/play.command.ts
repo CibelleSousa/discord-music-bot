@@ -50,8 +50,8 @@ export class PlayCommand {
     const search = query.startsWith('http') ? query : `ytsearch:${query}`;
     const result = await node.rest.resolve(search);
 
-    if (!result || result.loadType === 'empty' || result.loadType === 'error') {
-      return interaction.editReply('❌ Nenhuma música encontrada com esse nome.');
+    if (!result || result.loadType === 'empty' || result.loadType === 'error' || !result.data) {
+      return interaction.editReply('❌ **Nenhuma música encontrada com esse nome.** Verifique o nome digitado ou tente usar um link direto.');
     }
 
     // Pega a fila do servidor atual
